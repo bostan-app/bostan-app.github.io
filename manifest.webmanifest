@@ -1,0 +1,32 @@
+{
+ "name": "بستان — تعلّم ولعب للأطفال",
+ "short_name": "بستان",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fff7ec",
+ "theme_color": "#7c3aed",
+ "dir": "rtl",
+ "lang": "ar",
+ "description": "حروف وأرقام وحكايات وألعاب للأطفال. مجاني وبدون حساب.",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
