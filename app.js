@@ -249,10 +249,10 @@
   function vGames() {
     var h = head("ألعاب ونجوم", "#/");
     h += '<div class="tiles">' +
-      '<button class="tile c5" data-act="go" data-to="#/memory"><span class="ic">🃏</span><span class="tt">لعبة الذاكرة</span><span class="ss">٦ أزواج</span></button>' +
+      '<button class="tile c5" data-act="go" data-to="#/memory/1"><span class="ic">🃏</span><span class="tt">لعبة الذاكرة</span><span class="ss">٣ مستويات</span></button>' +
       '<button class="tile c3" data-act="go" data-to="#/listen"><span class="ic">👂</span><span class="tt">استمع واختر</span><span class="ss">٨ أسئلة</span></button>' +
       '<button class="tile c2" data-act="go" data-to="#/missing"><span class="ic">❓</span><span class="tt">ما الناقص</span><span class="ss">أرقام وحروف</span></button>' +
-      '<button class="tile c1" data-act="go" data-to="#/math"><span class="ic">➕</span><span class="tt">جمع وطرح</span><span class="ss">١٠ أسئلة</span></button>' +
+      '<button class="tile c1" data-act="go" data-to="#/math/1"><span class="ic">➕</span><span class="tt">جمع وطرح</span><span class="ss">٣ مستويات</span></button>' +
       '<button class="tile wide c4" data-act="go" data-to="#/tables"><span class="ic">✖️</span><span class="tt">جدول الضرب</span><span class="ss">اختار الجدول وابدأ</span></button>' +
       '<button class="tile c6" data-act="go" data-to="#/match/1"><span class="ic">🧩</span><span class="tt">المطابقة</span><span class="ss">٣ مستويات</span></button>' +
       '<button class="tile c1" data-act="go" data-to="#/sort/1"><span class="ic">🗂️</span><span class="tt">التصنيف</span><span class="ss">٣ مستويات</span></button>' +
@@ -263,19 +263,22 @@
 
   /* --- ذاكرة --- */
   var MEM = { cards: [], open: [], lock: false, left: 0 };
-  function startMemory() {
+  function startMemory(level) {
     var pool = [], i;
+    level = +level || 1;
+    var pairs = level === 1 ? 4 : level === 2 ? 6 : 8;
     var animals = D.decks[1].items;
-    var chosen = shuffle(animals).slice(0, 6);
+    var chosen = shuffle(animals).slice(0, pairs);
     for (i = 0; i < chosen.length; i++) {
       pool.push({ e: chosen[i].e, id: i });
       pool.push({ e: chosen[i].e, id: i });
     }
-    MEM = { cards: shuffle(pool), open: [], lock: false, left: 6 };
+    MEM = { cards: shuffle(pool), open: [], lock: false, left: pairs, level: level };
   }
-  function vMemory() {
-    if (!MEM.cards.length) startMemory();
-    var h = head("لعبة الذاكرة", "#/games");
+  function vMemory(lvl) {
+    lvl = +lvl || 1;
+    if (!MEM.cards.length || MEM.level !== lvl) startMemory(lvl);
+    var h = head("لعبة الذاكرة — مستوى " + ar(lvl), "#/games");
     h += '<p class="note" style="margin:0 0 10px">اقلع كارتيت متشابهين.</p><div class="mem">';
     for (var i = 0; i < MEM.cards.length; i++) {
       var c = MEM.cards[i];
@@ -300,7 +303,7 @@
         if (MEM.left === 0) {
           addStars(3, "memory");
           APP.innerHTML = head("لعبة الذاكرة", "#/games") +
-            '<div class="q"><div class="qt">🎉 خلصت! خدت ٣ نجوم</div><div class="row"><button class="btn" data-act="again" data-game="memory">العب تاني</button><button class="btn soft" data-act="go" data-to="#/games">ألعاب تانية</button></div></div>';
+            '<div class="q"><div class="qt">🎉 خلصت! خدت ٣ نجوم</div><div class="row"><button class="btn" data-act="again" data-game="memory">العب تاني</button><button class="btn soft" data-act="go" data-to="#/memory/2">مستوى أصعب ›</button><button class="btn soft" data-act="go" data-to="#/games">ألعاب تانية</button></div></div>';
         }
       } else {
         MEM.lock = true;
@@ -417,12 +420,17 @@
 
   /* --- جمع وطرح --- */
   var MAT = { i: 0, score: 0, a: 0, b: 0, op: "+", ans: 0, opts: [], done: false };
-  function startMath() { MAT = { i: 0, score: 0, a: 0, b: 0, op: "+", ans: 0, opts: [], done: false }; nextMath(); }
+  function startMath(level) {
+    MAT = { i: 0, score: 0, a: 0, b: 0, op: "+", ans: 0, opts: [], done: false, level: +level || 1 };
+    nextMath();
+  }
   function nextMath() {
-    var op = Math.random() < 0.55 ? "+" : "-";
-    var a, b, ans;
-    if (op === "+") { a = 1 + Math.floor(Math.random() * 12); b = 1 + Math.floor(Math.random() * (20 - a)); ans = a + b; }
-    else { a = 3 + Math.floor(Math.random() * 17); b = 1 + Math.floor(Math.random() * (a - 1)); ans = a - b; }
+    var lvl = MAT.level || 1;
+    var op = lvl === 3 ? "×" : (Math.random() < 0.55 ? "+" : "-");
+    var a, b, ans, top = lvl === 1 ? 10 : 20;
+    if (lvl === 3) { a = 2 + Math.floor(Math.random() * 8); b = 2 + Math.floor(Math.random() * 8); ans = a * b; }
+    else if (op === "+") { a = 1 + Math.floor(Math.random() * (top - 1)); b = 1 + Math.floor(Math.random() * (top - a)); ans = a + b; }
+    else { a = 3 + Math.floor(Math.random() * (top - 3)); b = 1 + Math.floor(Math.random() * (a - 1)); ans = a - b; }
     var opts = [ans];
     while (opts.length < 4) {
       var c = ans + (Math.floor(Math.random() * 7) - 3);
@@ -430,9 +438,10 @@
     }
     MAT.a = a; MAT.b = b; MAT.op = op; MAT.ans = ans; MAT.opts = shuffle(opts);
   }
-  function vMath() {
-    if (!MAT.opts.length) startMath();
-    var h = head("جمع وطرح", "#/games"), i;
+  function vMath(lvl) {
+    lvl = +lvl || 1;
+    if (!MAT.opts.length || MAT.level !== lvl) startMath(lvl);
+    var h = head(MAT.level === 3 ? "ضرب — مستوى ٣" : "جمع وطرح — مستوى " + ar(MAT.level), "#/games"), i;
     h += '<div class="q"><div class="qt">' + ar(MAT.a) + " " + MAT.op + " " + ar(MAT.b) + " = ؟</div><div class=\"opts\">";
     for (i = 0; i < MAT.opts.length; i++) h += '<button class="opt" data-act="mat" data-i="' + i + '">' + ar(MAT.opts[i]) + "</button>";
     h += '</div><div class="fb" id="fb">سؤال ' + ar(MAT.i + 1) + " من " + ar(10) + "</div></div>";
@@ -447,7 +456,7 @@
       setTimeout(function () {
         MAT.done = false;
         if (MAT.i >= 10) {
-          APP.innerHTML = head("جمع وطرح", "#/games") + '<div class="q"><div class="qt">🎉 خلصت! خدت ' + ar(MAT.score) + ' نجوم</div><div class="row"><button class="btn" data-act="again" data-game="math">العب تاني</button><button class="btn soft" data-act="go" data-to="#/games">ألعاب تانية</button></div></div>';
+          APP.innerHTML = head("جمع وطرح", "#/games") + '<div class="q"><div class="qt">🎉 خلصت! خدت ' + ar(MAT.score) + ' نجوم</div><div class="row"><button class="btn" data-act="again" data-game="math">العب تاني</button><button class="btn soft" data-act="go" data-to="#/math/' + (MAT.level < 3 ? (MAT.level + 1) : 1) + '">مستوى تاني ›</button><button class="btn soft" data-act="go" data-to="#/games">ألعاب تانية</button></div></div>';
         } else { nextMath(); render(); }
       }, 900);
     } else {
@@ -647,10 +656,10 @@
     else if (p[0] === "shapes") out = vShapes();
     else if (p[0] === "draw") out = vDraw();
     else if (p[0] === "games") out = vGames();
-    else if (p[0] === "memory") out = vMemory();
+    else if (p[0] === "memory") out = vMemory(p[1]);
     else if (p[0] === "listen") out = vListen();
     else if (p[0] === "missing") out = vMissing();
-    else if (p[0] === "math") out = vMath();
+    else if (p[0] === "math") out = vMath(p[1]);
     else if (p[0] === "tables") out = vTables();
     else if (p[0] === "table") out = vTable();
     else if (p[0] === "stars") out = vStars();
@@ -677,7 +686,7 @@
     else if (act === "tabstart") { startTable(+t.getAttribute("data-t")); render(); }
     else if (act === "again") {
       var g = t.getAttribute("data-game");
-      if (g === "memory") { startMemory(); }
+      if (g === "memory") { startMemory(MEM.level || 1); }
       else if (g === "listen") { startListen(); }
       else if (g === "missing") { startMissing(); }
       else if (g === "math") { startMath(); }
