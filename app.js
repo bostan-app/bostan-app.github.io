@@ -55,28 +55,30 @@
 
   /* ---------- الرئيسية ---------- */
   function vHome() {
-    var h = '<div class="hero"><b>بستان</b><span>حروف وأرقام وحكايات وألعاب… من ٣ سنين وطالع</span></div><div class="tiles">';
-    h += tile("c1", "أ ب ت", "حروفي العربية", "٢٨ حرف بالصوت", "#/letters");
-    h += tile("c3", "ABC", "الحروف الإنجليزية", "٢٦ حرف بالصوت", "#/english");
-    h += tile("c4", "✍️", "اكتب بإيدك", "تتبّع الحروف", "#/trace");
-    h += tile("c5", "ABC", "Trace letters", "حروف إنجليزي بإيدك", "#/traceen");
-    h += tile("c6", "١٢٣", "اكتب الأرقام", "من ٠ لـ ٩", "#/tracenum");
-    h += tile("c2", "🖌️", "لوّن بالأرقام", "كل رقم بلونه", "#/cbn");
-    h += tile("c1", "123", "Numbers", "من صفر لعشرين", "#/ennum");
-    h += tile("c2", "١٢٣", "الأرقام والحساب", "من صفر لعشرين", "#/numbers");
-    h += tile("c5", "🎮", "ألعاب ونجوم", "ذاكرة واستمع واختر", "#/games");
-    h += tile("c4", "📖", "حكايات مسموعة", "٥ حكايات بالصوت", "#/stories");
-    h += tile("c6", "🎨", "ألوان وحيوانات ومشاعر", "بطاقات بالصوت", "#/cards");
-    h += tile("c3", "🙋", "أقول إيه", "بطاقات تواصل وجُمل", "#/aac");
-    h += tile("c2", "📖", "قرآن أسمعه", "٦ سور", "#/quran");
-    h += tile("c5", "🕌", "حكايات الأنبياء", "٣ حكايات", "#/prophets");
-    h += tile("c1", "🔷", "الأشكال", "٨ أشكال", "#/shapes");
-    h += tile("c3", "🖍️", "لوّن وارسم", "تلوين ورسم حر", "#/draw");
-    h += '<button class="tile wide c2" data-act="go" data-to="#/stars"><span class="ic">⭐</span><span><span class="tt">نجومي</span><span class="ss">' + ar(S.total) + ' نجمة</span></span></button>';
+    var h = '<div class="hero"><b>بستان</b><span>حروف وأرقام وحكايات وألعاب… من ٣ سنين وطالع</span></div>';
+    h += '<div class="journey">' +
+      '<div class="jstep"><i>١</i><b>يكتشف</b></div>' +
+      '<div class="jstep"><i>٢</i><b>يتعلّم</b></div>' +
+      '<div class="jstep"><i>٣</i><b>ينمو</b></div>' +
+      '<div class="jstars">⭐ ' + ar(S.total) + '</div>' +
+      '</div>';
+    h += '<div class="secs">';
+    h += sec("c1", "🔤", "الأساسيات", "حروف عربي وإنجليزي، أرقام وحساب", "#/basics");
+    h += sec("c2", "📚", "القصص التفاعلية", "حكايات مسموعة وحكايات الأنبياء", "#/storyhub");
+    h += sec("c3", "🎮", "الأنشطة والألعاب", "٦ ألعاب بثلاث مستويات", "#/games");
+    h += sec("c4", "🙋", "التواصل والتعبير", "بطاقات ومُنشئ جُمل", "#/aac");
+    h += sec("c5", "🔎", "مستكشف بستان", "خمّن من الوصف", "#/explore");
+    h += sec("c6", "🎨", "استوديو الفنون", "لوّن وارسم ولوّن بالأرقام", "#/studio");
+    h += sec("c2", "🕌", "إسلامياتي", "قرآن أسمعه وحكايات", "#/islam");
+    h += sec("c1", "⭐", "نجومي", ar(S.total) + " نجمة حتى الآن", "#/stars");
     h += "</div>";
     h += '<p class="note">كله مجاني، من غير حساب ولا تسجيل. بعد أول فتحة بيشتغل من غير نت.</p>';
     return h;
   }
+  function sec(cls, ic, tt, ss, to) {
+    return '<button class="sec ' + cls + '" data-act="go" data-to="' + to + '"><span class="ic">' + ic + '</span><span class="tx"><b>' + esc(tt) + '</b><i>' + esc(ss) + "</i></span><span class=\"ch\">‹</span></button>";
+  }
+
   function tile(cls, ic, tt, ss, to) {
     return '<button class="tile ' + cls + '" data-act="go" data-to="' + to + '"><span class="ic">' + ic + '</span><span class="tt">' + esc(tt) + '</span><span class="ss">' + esc(ss) + "</span></button>";
   }

@@ -653,5 +653,101 @@
   });
 })();
 
+/* ---------- أقسام المنصة ---------- */
+(function () {
+  var BK = window.BK, D = BK.D, E = window.BK_EXTRA;
+
+  function secList(items) {
+    var h = '<div class="secs">';
+    for (var i = 0; i < items.length; i++) {
+      h += '<button class="sec ' + items[i][0] + '" data-act="go" data-to="' + items[i][4] + '">' +
+        '<span class="ic">' + items[i][1] + '</span><span class="tx"><b>' + BK.esc(items[i][2]) + '</b><i>' + BK.esc(items[i][3]) + '</i></span><span class="ch">‹</span></button>';
+    }
+    return h + "</div>";
+  }
+
+  E.basics = function () {
+    return BK.head("الأساسيات", "#/") + secList([
+      ["c1", "أ ب ت", "حروفي العربية", "٢٨ حرف بالصوت والكلمات", "#/letters"],
+      ["c3", "ABC", "الحروف الإنجليزية", "٢٦ حرف بالصوت", "#/english"],
+      ["c2", "١٢٣", "الأرقام والحساب", "من صفر لعشرين وجمع وطرح", "#/numbers"],
+      ["c1", "123", "Numbers", "أرقام إنجليزي", "#/ennum"],
+      ["c4", "✍️", "اكتب بإيدك", "تتبّع الحروف العربية", "#/trace"],
+      ["c5", "✍️", "Trace letters", "تتبّع الحروف الإنجليزية", "#/traceen"],
+      ["c6", "✍️", "اكتب الأرقام", "من ٠ لـ ٩", "#/tracenum"],
+      ["c2", "✖️", "جدول الضرب", "من ١ لـ ١٠", "#/tables"]
+    ]);
+  };
+
+  E.storyhub = function () {
+    return BK.head("القصص التفاعلية", "#/") + secList([
+      ["c4", "📖", "حكايات مسموعة", "٥ حكايات من تأليفنا", "#/stories"],
+      ["c5", "🕌", "حكايات الأنبياء", "نوح ويونس وإبراهيم", "#/prophets"]
+    ]);
+  };
+
+  E.studio = function () {
+    return BK.head("استوديو الفنون", "#/") + secList([
+      ["c3", "🖍️", "لوّن وارسم", "٦ صفحات تلوين ورسم حر", "#/draw"],
+      ["c6", "🖌️", "لوّن بالأرقام", "كل رقم بلونه", "#/cbn"],
+      ["c1", "🔷", "الأشكال", "٨ أشكال", "#/shapes"]
+    ]);
+  };
+
+  E.islam = function () {
+    return BK.head("إسلامياتي", "#/") + secList([
+      ["c2", "📖", "قرآن أسمعه", "٦ سور بصوت العفاسي", "#/quran"],
+      ["c5", "🕌", "حكايات الأنبياء", "٣ حكايات بصوت", "#/prophets"]
+    ]);
+  };
+
+  /* ---------- مستكشف بستان: خمّن من الوصف ---------- */
+  var RID = [
+    ["بحب الجزر وبقفز، ووداني طويلة", "🐰"], ["بزغرت وأطير، وبعمل عسل", "🐝"],
+    ["ملك الغابة، وشعره كله", "🦁"], ["عندي خرطوم طويل، وأنا أكبر حيوان في البر", "🐘"],
+    ["بعيش في الماية، وبزعانف", "🐟"], ["بطير في السما، وبعمل عش", "🐦"],
+    ["بشرب اللبن، وبقول مووو", "🐮"], ["راكب على ضهري سنام، وبمشي في الصحراء", "🐪"],
+    ["بيتي صدفة، وبمشي ببطء", "🐢"], ["بستنى البيت، وبحرسه", "🐶"],
+    ["بحب الموز، وبطلع الشجر", "🐵"], ["رقبتي طويلة، وباكل ورق الشجر", "🦒"]
+  ];
+  var EX = { i: 0, score: 0, cur: null, opts: [], done: false };
+  function nextEx() {
+    var pick = RID[Math.floor(Math.random() * RID.length)];
+    var opts = [pick[1]];
+    while (opts.length < 4) {
+      var c = RID[Math.floor(Math.random() * RID.length)][1];
+      if (opts.indexOf(c) < 0) opts.push(c);
+    }
+    EX.cur = pick; EX.opts = BK.shuffle(opts);
+  }
+  E.explore = function () {
+    if (!EX.cur) nextEx();
+    var h = BK.head("مستكشف بستان", "#/");
+    h += '<div class="q"><div class="qt">مين ده؟</div><div style="font-size:19px;font-weight:700;margin:8px 0 14px">' + BK.esc(EX.cur[0]) + '</div><div class="opts">';
+    for (var i = 0; i < EX.opts.length; i++) {
+      h += '<button class="opt" data-act="exg" data-i="' + i + '">' + EX.opts[i] + "</button>";
+    }
+    h += '</div><div class="fb" id="fb">' + BK.ar(EX.score) + " صح من " + BK.ar(EX.i) + "</div></div>";
+    return h;
+  };
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    while (t && t !== document.body && !(t.getAttribute && t.getAttribute("data-act"))) t = t.parentNode;
+    if (!t || t === document.body || !t.getAttribute) return;
+    if (t.getAttribute("data-act") !== "exg") return;
+    var i = +t.getAttribute("data-i"), fb = document.getElementById("fb");
+    if (EX.opts[i] === EX.cur[1]) {
+      t.className = "opt good";
+      EX.score++; EX.i++; BK.addStars(1, "explore");
+      if (fb) { fb.className = "fb g"; fb.innerHTML = "صح ⭐"; }
+      setTimeout(function () { nextEx(); BK.render(); }, 700);
+    } else {
+      t.className = "opt bad";
+      if (fb) { fb.className = "fb b"; fb.innerHTML = "مش ده، جرّب تاني"; }
+    }
+  });
+})();
+
+
 /* إعادة الرسم بعد تسجيل كل الصفحات (بما فيها اللي بتتسجل في آخر الملف) */
 if (location.hash && location.hash.indexOf("#/") === 0 && window.BK) window.BK.render();
