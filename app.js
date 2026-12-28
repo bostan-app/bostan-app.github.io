@@ -58,10 +58,15 @@
     var h = '<div class="hero"><b>بستان</b><span>حروف وأرقام وحكايات وألعاب… من ٣ سنين وطالع</span></div><div class="tiles">';
     h += tile("c1", "أ ب ت", "حروفي العربية", "٢٨ حرف بالصوت", "#/letters");
     h += tile("c3", "ABC", "الحروف الإنجليزية", "٢٦ حرف بالصوت", "#/english");
+    h += tile("c4", "✍️", "اكتب بإيدك", "تتبّع الحروف", "#/trace");
+    h += tile("c1", "123", "Numbers", "من صفر لعشرين", "#/ennum");
     h += tile("c2", "١٢٣", "الأرقام والحساب", "من صفر لعشرين", "#/numbers");
     h += tile("c5", "🎮", "ألعاب ونجوم", "ذاكرة واستمع واختر", "#/games");
     h += tile("c4", "📖", "حكايات مسموعة", "٥ حكايات بالصوت", "#/stories");
     h += tile("c6", "🎨", "ألوان وحيوانات ومشاعر", "بطاقات بالصوت", "#/cards");
+    h += tile("c3", "🙋", "أقول إيه", "بطاقات تواصل وجُمل", "#/aac");
+    h += tile("c2", "📖", "قرآن أسمعه", "٦ سور", "#/quran");
+    h += tile("c5", "🕌", "حكايات الأنبياء", "٣ حكايات", "#/prophets");
     h += tile("c1", "🔷", "الأشكال", "٨ أشكال", "#/shapes");
     h += tile("c3", "🖍️", "لوّن وارسم", "تلوين ورسم حر", "#/draw");
     h += '<button class="tile wide c2" data-act="go" data-to="#/stars"><span class="ic">⭐</span><span><span class="tt">نجومي</span><span class="ss">' + ar(S.total) + ' نجمة</span></span></button>';
@@ -244,6 +249,9 @@
       '<button class="tile c2" data-act="go" data-to="#/missing"><span class="ic">❓</span><span class="tt">ما الناقص</span><span class="ss">أرقام وحروف</span></button>' +
       '<button class="tile c1" data-act="go" data-to="#/math"><span class="ic">➕</span><span class="tt">جمع وطرح</span><span class="ss">١٠ أسئلة</span></button>' +
       '<button class="tile wide c4" data-act="go" data-to="#/tables"><span class="ic">✖️</span><span class="tt">جدول الضرب</span><span class="ss">اختار الجدول وابدأ</span></button>' +
+      '<button class="tile c6" data-act="go" data-to="#/match/1"><span class="ic">🧩</span><span class="tt">المطابقة</span><span class="ss">٣ مستويات</span></button>' +
+      '<button class="tile c1" data-act="go" data-to="#/sort/1"><span class="ic">🗂️</span><span class="tt">التصنيف</span><span class="ss">٣ مستويات</span></button>' +
+      '<button class="tile wide c2" data-act="go" data-to="#/sayword"><span class="ic">🎤</span><span class="tt">قول الكلمة</span><span class="ss">سجّل واسمع نفسك</span></button>' +
       "</div>";
     return h;
   }
@@ -641,9 +649,11 @@
     else if (p[0] === "tables") out = vTables();
     else if (p[0] === "table") out = vTable();
     else if (p[0] === "stars") out = vStars();
+    else if (window.BK_EXTRA && window.BK_EXTRA[p[0]]) out = window.BK_EXTRA[p[0]](p);
     else out = vHome();
     APP.innerHTML = out;
     if (p[0] === "draw") bindDraw();
+    if (window.BK_AFTER) window.BK_AFTER(p);
   }
 
   document.addEventListener("click", function (ev) {
@@ -680,6 +690,11 @@
     else if (act === "resetstars") { S = { total: 0, by: {} }; saveStars(); render(); }
   });
 
+  window.BK = {
+    play: play, ar: ar, esc: esc, shuffle: shuffle, pick: pick,
+    addStars: addStars, stars: function () { return S; }, render: render,
+    head: head, app: APP, D: D, saveStars: saveStars
+  };
   window.addEventListener("hashchange", function () { render(); if (window.scrollTo) window.scrollTo(0, 0); });
   render();
 })();
