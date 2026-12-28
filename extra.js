@@ -710,6 +710,7 @@
     ["بيتي صدفة، وبمشي ببطء", "🐢"], ["بستنى البيت، وبحرسه", "🐶"],
     ["بحب الموز، وبطلع الشجر", "🐵"], ["رقبتي طويلة، وباكل ورق الشجر", "🦒"]
   ];
+  if (D.riddles && D.riddles.length) RID = RID.concat(D.riddles);
   var EX = { i: 0, score: 0, cur: null, opts: [], done: false };
   function nextEx() {
     var pick = RID[Math.floor(Math.random() * RID.length)];
