@@ -44,20 +44,50 @@
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
 
-    // شكل الحرف الباهت
-    ctx.fillStyle = "#e9d5ff";
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.font = "bold 230px 'Segoe UI',Tahoma,Arial,sans-serif";
-    ctx.fillText(TR.letter, W / 2, H / 2 + 10);
+    // نقيس الحرف الأول عشان نكبّره ونوسّطه
+    var probe = document.createElement("canvas");
+    probe.width = W; probe.height = H;
+    var pc = probe.getContext("2d");
+    pc.textAlign = "center"; pc.textBaseline = "middle";
+    pc.font = "bold 230px 'Segoe UI',Tahoma,Arial,sans-serif";
+    pc.fillStyle = "#000";
+    pc.fillText(TR.letter, W / 2, H / 2);
+    var pd = pc.getImageData(0, 0, W, H).data;
+    var bx0 = W, bx1 = 0, by0 = H, by1 = 0, xi, yi;
+    for (yi = 0; yi < H; yi++) {
+      for (xi = 0; xi < W; xi++) {
+        if (pd[(yi * W + xi) * 4 + 3] > 40) {
+          if (xi < bx0) bx0 = xi; if (xi > bx1) bx1 = xi;
+          if (yi < by0) by0 = yi; if (yi > by1) by1 = yi;
+        }
+      }
+    }
+    var bw = Math.max(1, bx1 - bx0), bh = Math.max(1, by1 - by0);
+    var k = Math.min((W * 0.62) / bw, (H * 0.62) / bh);
+    if (!isFinite(k) || k <= 0) k = 1;
+    if (k > 1.6) k = 1.6;
+    var dx = W / 2 - k * (bx0 + bw / 2);
+    var dy = H / 2 - k * (by0 + bh / 2);
 
-    // قناع الحبر
+    function glyph(c2, colour) {
+      c2.save();
+      c2.setTransform(1, 0, 0, 1, 0, 0);
+      c2.translate(dx, dy);
+      c2.scale(k, k);
+      c2.fillStyle = colour;
+      c2.textAlign = "center"; c2.textBaseline = "middle";
+      c2.font = "bold 230px 'Segoe UI',Tahoma,Arial,sans-serif";
+      c2.fillText(TR.letter, W / 2, H / 2);
+      c2.restore();
+    }
+
+    glyph(ctx, "#e9d5ff");
+
+    // قناع الحبر بنفس التحويل
     var off = document.createElement("canvas");
     off.width = W; off.height = H;
     var oc = off.getContext("2d");
-    oc.textAlign = "center"; oc.textBaseline = "middle";
-    oc.font = ctx.font;
-    oc.fillStyle = "#000";
-    oc.fillText(TR.letter, W / 2, H / 2 + 10);
+    glyph(oc, "#000");
     var img = oc.getImageData(0, 0, W, H).data;
 
     var minx = W, maxx = 0, miny = H, maxy = 0, x, y, a;
