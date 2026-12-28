@@ -29,7 +29,7 @@
     var h = BK.head("عُدّ معايا — مستوى " + BK.ar(CG.level), "#/games"), i, row = "";
     h += '<div class="q"><div class="qt">كام واحد؟</div><div class="cnt">';
     for (i = 0; i < CG.n; i++) row += CG.emoji;
-    h += '<div style="font-size:30px;line-height:1.5;word-break:break-all">' + row + '</div></div><div class="opts">';
+    h += '<div style="font-size:38px;line-height:1.45;word-break:break-all;letter-spacing:2px">' + row + '</div></div><div class="opts">';
     for (i = 0; i < CG.opts.length; i++) h += '<button class="opt" data-act="cg" data-i="' + i + '">' + BK.ar(CG.opts[i]) + "</button>";
     h += '</div><div class="fb" id="fb">سؤال ' + BK.ar(CG.i + 1) + " من " + BK.ar(CG.total) + " · نجومك " + BK.ar(CG.score) + "</div></div>";
     return h;
