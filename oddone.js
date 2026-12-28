@@ -26,8 +26,7 @@
     if (!OG.opts.length) start();
     var h = BK.head("إيه اللي مش زي التاني", "#/games"), i;
     h += '<div class="q"><div class="qt">مين مش زي الباقي؟</div>' +
-      '<div class="note" style="margin:0 0 10px">التلاتة التانيين كلهم ' + BK.esc(OG.hint) + '</div>' +
-      '<div class="cards" style="grid-template-columns:1fr 1fr">';
+      '<div class="cards" style="margin-top:10px;grid-template-columns:1fr 1fr">';
     for (i = 0; i < OG.opts.length; i++) {
       h += '<button class="card" data-act="og" data-i="' + i + '"><span class="em">' + OG.opts[i].e + '</span><span class="tx">' + BK.esc(OG.opts[i].w) + '</span></button>';
     }
@@ -57,7 +56,7 @@
       }, 800);
     } else {
       t.className = "card bad";
-      if (fb) { fb.className = "fb b"; fb.innerHTML = "ده من نفس النوع. دور على اللي مختلف"; }
+      if (fb) { fb.className = "fb b"; fb.innerHTML = "ده من نفس النوع. التلاتة التانيين كلهم " + BK.esc(OG.hint); }
     }
   });
   document.addEventListener("click", function (ev) {
