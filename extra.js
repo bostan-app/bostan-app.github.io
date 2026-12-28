@@ -652,3 +652,6 @@
     }
   });
 })();
+
+/* إعادة الرسم بعد تسجيل كل الصفحات (بما فيها اللي بتتسجل في آخر الملف) */
+if (location.hash && location.hash.indexOf("#/") === 0 && window.BK) window.BK.render();
