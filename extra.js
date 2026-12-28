@@ -576,6 +576,23 @@
   var PAL = ["#ef4444", "#3b82f6", "#22c55e", "#fbbf24", "#8b5cf6", "#f97316"];
   var ST = { page: 0, num: 1, filled: {} };
   var PICS = [
+    { title: "بطة في الماية", regions: [
+      ["1", '<ellipse cx="140" cy="150" rx="80" ry="52"/>'],
+      ["2", '<circle cx="86" cy="92" r="38"/>'],
+      ["3", '<polygon points="50,92 16,104 50,116"/>'],
+      ["4", '<circle cx="72" cy="80" r="7"/>'],
+      ["5", '<polygon points="216,140 268,108 266,172"/>'],
+      ["6", '<rect x="0" y="228" width="300" height="60"/>']
+    ]},
+    { title: "شجرة وفواكه", regions: [
+      ["1", '<rect x="136" y="170" width="28" height="96"/>'],
+      ["2", '<circle cx="150" cy="130" r="66"/>'],
+      ["3", '<circle cx="112" cy="118" r="12"/>'],
+      ["4", '<circle cx="176" cy="104" r="12"/>'],
+      ['' + '"5", ' + '<circle cx="160" cy="152" r="12"/>'],
+      ["6", '<rect x="0" y="266" width="300" height="34"/>']
+    ]},
+
     { title: "شمس وبيت", regions: [
       ["1", '<circle cx="248" cy="52" r="30"/>'],
       ["2", '<rect x="0" y="0" width="300" height="150"/>'],
