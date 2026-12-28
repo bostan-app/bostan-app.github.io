@@ -51,7 +51,7 @@
     h += '<div class="q"><div class="qt">أي كلمة تبدأ بحرف «' + LG.letter.l + '»؟</div>' +
       '<div style="font-size:64px;font-weight:800;color:#6d28d9;line-height:1.1">' + LG.letter.l + '</div>' +
       '<div class="row" style="margin-top:8px"><button class="btn soft small" data-act="play" data-slug="l-' + LG.letter.slug + '-name">🔊 اسمع الحرف</button></div>' +
-      '<div class="cards" style="margin-top:12px">';
+      '<div class="cards" style="margin-top:12px;grid-template-columns:1fr 1fr">';
     for (var i = 0; i < LG.opts.length; i++) {
       h += '<button class="card" data-act="lg" data-i="' + i + '"><span class="em">' + LG.opts[i].e + '</span><span class="tx">' + BK.esc(clean(LG.opts[i].w)) + '</span></button>';
     }
