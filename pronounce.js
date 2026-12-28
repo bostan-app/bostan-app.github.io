@@ -40,9 +40,12 @@
     var d = lev(a, b), L = Math.max(a.length, b.length);
     return 1 - d / L;
   }
-  function judge(r) {
-    if (r >= 0.85) return { stars: 2, cls: "g", msg: "نطقك تمام! ⭐⭐" };
-    if (r >= 0.6) return { stars: 1, cls: "g", msg: "قريب جدًا ⭐ — جرّب تاني وخليها أوضح" };
+  function judge(r, word) {
+    var L = norm(word || "").replace(/\s/g, "").length;
+    var full = L <= 4 ? 0.96 : 0.85;   /* الكلمة القصيرة لازم تتقال بالظبط */
+    var near = L <= 4 ? 0.82 : 0.62;
+    if (r >= full) return { stars: 2, cls: "g", msg: "نطقك تمام! ⭐⭐" };
+    if (r >= near) return { stars: 1, cls: "g", msg: "قريب جدًا ⭐ — جرّب تاني وخليها أوضح" };
     if (r >= 0.35) return { stars: 0, cls: "b", msg: "لسه محتاجة شغل. اسمعها الأول وبعدين قولها" };
     return { stars: 0, cls: "b", msg: "مسِعتش الكلمة صح. قرّب الموبايل وجرّب تاني" };
   }
@@ -103,7 +106,7 @@
       r = sim(alts[i], PR.cur.w);
       if (r > best) { best = r; bestTxt = alts[i]; }
     }
-    var j = judge(best);
+    var j = judge(best, PR.cur.w);
     PR.last = "سمعت: " + bestTxt + " — " + j.msg;
     if (j.stars > 0) { BK.addStars(j.stars, "pronounce"); PR.done++; }
     fb(BK.esc("سمعت: " + bestTxt) + "<br>" + j.msg, j.cls);
