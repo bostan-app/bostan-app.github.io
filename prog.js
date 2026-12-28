@@ -36,14 +36,19 @@
     for (i = 0; i < 10 && i < D.numbers.length; i++) out.push({ name: D.numbers[i].w, slug: "n-" + i });
     return out;
   }
+  function norm(s) {
+    s = String(s || "").replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "");
+    s = s.replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه").replace(/[ىي]/g, "ي");
+    return s.replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+  }
   function findPic(name) {
-    var p = pictures(), i;
-    for (i = 0; i < p.length; i++) if (p[i].name === name) return p[i];
+    var p = pictures(), i, n = norm(name);
+    for (i = 0; i < p.length; i++) if (norm(p[i].name) === n) return p[i];
     return null;
   }
   function findSound(name) {
-    var p = sounds(), i;
-    for (i = 0; i < p.length; i++) if (p[i].name === name) return p[i];
+    var p = sounds(), i, n = norm(name);
+    for (i = 0; i < p.length; i++) if (norm(p[i].name) === n) return p[i];
     return null;
   }
 
