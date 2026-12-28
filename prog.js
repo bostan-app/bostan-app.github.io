@@ -34,6 +34,12 @@
       }
     }
     for (i = 0; i < 10 && i < D.numbers.length; i++) out.push({ name: D.numbers[i].w, slug: "n-" + i });
+    var aac = D.aac || [];
+    for (i = 0; i < aac.length; i++) {
+      for (j = 0; j < aac[i].items.length; j++) {
+        out.push({ name: aac[i].items[j].w, slug: "w-" + aac[i].items[j].slug });
+      }
+    }
     return out;
   }
   function norm(s) {
