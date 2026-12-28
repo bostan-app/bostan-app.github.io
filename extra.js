@@ -15,6 +15,45 @@
     for (var i = 0; i < D.letters.length; i++) if (D.letters[i].slug === slug) return D.letters[i];
     return null;
   }
+  function tracePage(kind, title, letter, slug, back, audioSlug) {
+    TR.slug = slug; TR.letter = letter; TR.kind = kind;
+    var out = BK.head(title, back);
+    out += '<div class="cvwrap"><canvas id="tcan" width="320" height="320" style="width:100%;max-width:340px;display:block;margin:0 auto;touch-action:none;border-radius:14px"></canvas></div>';
+    out += '<div class="fb" id="tfb" style="text-align:center">امشي بإيدك على الشكل بالرمادي…</div>';
+    out += '<div class="row" style="margin-top:8px">' +
+      '<button class="btn soft small" data-act="tclear">🧽 امسح</button>' +
+      (audioSlug ? '<button class="btn small" data-act="play" data-slug="' + audioSlug + '">🔊 اسمعه</button>' : "") +
+      '<button class="btn alt small" data-act="tnext">اللي بعده ‹</button></div>';
+    return out;
+  }
+
+  function vTraceEn(p) {
+    if (!p[1]) {
+      var h = BK.head("Trace letters", "#/"), i;
+      h += '<div class="grid n5">';
+      for (i = 0; i < D.english.length; i++) {
+        h += '<button class="chip ltr" data-act="go" data-to="#/traceen/' + D.english[i].l.toLowerCase() + '"><span class="g">' + D.english[i].l + "</span></button>";
+      }
+      return h + "</div>";
+    }
+    var L = null, i2;
+    for (i2 = 0; i2 < D.english.length; i2++) if (D.english[i2].l.toLowerCase() === p[1]) L = D.english[i2];
+    if (!L) return BK.head("Trace letters", "#/traceen") + '<p class="empty">Not found.</p>';
+    return tracePage("en", "Trace " + L.l, L.l, L.l.toLowerCase(), "#/traceen", "e-" + L.l.toLowerCase());
+  }
+
+  function vTraceNum(p) {
+    if (!p[1]) {
+      var h = BK.head("اكتب الأرقام", "#/"), i;
+      h += '<div class="grid n5">';
+      for (i = 0; i <= 9; i++) h += '<button class="chip" data-act="go" data-to="#/tracenum/' + i + '"><span class="g">' + BK.ar(i) + "</span></button>";
+      return h + "</div>";
+    }
+    var n = +p[1];
+    if (isNaN(n) || n < 0 || n > 9) return BK.head("اكتب الأرقام", "#/tracenum") + '<p class="empty">مش موجود.</p>';
+    return tracePage("num", "اكتب الرقم " + BK.ar(n), BK.ar(n), "n" + n, "#/tracenum", "n-" + n);
+  }
+
   function vTrace(p) {
     if (!p[1]) {
       var h = BK.head("اكتب الحرف بإيدك", "#/"), i;
@@ -180,7 +219,11 @@
     can.addEventListener("touchend", up);
   }
   EXTRA.trace = vTrace;
+  EXTRA.traceen = vTraceEn;
+  EXTRA.tracenum = vTraceNum;
   AFTER.trace = buildTrace;
+  AFTER.traceen = buildTrace;
+  AFTER.tracenum = buildTrace;
 
   /* ---------- أرقام إنجليزي ---------- */
   function vEnNum(p) {
@@ -480,8 +523,16 @@
     if (act === "tclear") { AFTER.trace(["trace", TR.slug]); }
     else if (act === "tnext") {
       var idx = -1, i;
-      for (i = 0; i < D.letters.length; i++) if (D.letters[i].slug === TR.slug) idx = i;
-      go("#/trace/" + D.letters[(idx + 1) % D.letters.length].slug);
+      if (TR.kind === "en") {
+        for (i = 0; i < D.english.length; i++) if (D.english[i].l.toLowerCase() === TR.slug) idx = i;
+        go("#/traceen/" + D.english[(idx + 1) % D.english.length].l.toLowerCase());
+      } else if (TR.kind === "num") {
+        var cur = +String(TR.slug).replace("n", "");
+        go("#/tracenum/" + ((cur + 1) % 10));
+      } else {
+        for (i = 0; i < D.letters.length; i++) if (D.letters[i].slug === TR.slug) idx = i;
+        go("#/trace/" + D.letters[(idx + 1) % D.letters.length].slug);
+      }
     }
     else if (act === "aac") {
       var w = t.getAttribute("data-w");
@@ -517,4 +568,87 @@
   window.BK_AFTER = function (p) { if (AFTER[p[0]]) AFTER[p[0]](p); };
   // أول تحميل على رابط جوه التطبيق: لازم نعيد الرسم بعد ما سجّلنا الصفحات
   if (location.hash && location.hash.indexOf("#/") === 0) BK.render();
+})();
+
+/* ---------- تلوين بالأرقام ---------- */
+(function () {
+  var BK = window.BK;
+  var PAL = ["#ef4444", "#3b82f6", "#22c55e", "#fbbf24", "#8b5cf6", "#f97316"];
+  var ST = { page: 0, num: 1, filled: {} };
+  var PICS = [
+    { title: "شمس وبيت", regions: [
+      ["1", '<circle cx="248" cy="52" r="30"/>'],
+      ["2", '<rect x="0" y="0" width="300" height="150"/>'],
+      ["3", '<rect x="60" y="150" width="180" height="110"/>'],
+      ["4", '<polygon points="150,86 40,160 260,160"/>'],
+      ["5", '<rect x="128" y="196" width="44" height="64"/>'],
+      ["6", '<rect x="76" y="168" width="38" height="30"/>'],
+      ["6", '<rect x="186" y="168" width="38" height="30"/>'],
+      ["3", '<rect x="0" y="260" width="300" height="40"/>']
+    ]},
+    { title: "سمكة", regions: [
+      ["1", '<ellipse cx="140" cy="150" rx="86" ry="52"/>'],
+      ["2", '<polygon points="222,150 286,108 286,192"/>'],
+      ["3", '<polygon points="110,104 142,72 168,106"/>'],
+      ["4", '<circle cx="96" cy="138" r="12"/>'],
+      ["5", '<circle cx="248" cy="46" r="14"/>'],
+      ["6", '<circle cx="276" cy="86" r="9"/>']
+    ]},
+    { title: "وردة", regions: [
+      ["1", '<circle cx="150" cy="86" r="32"/>'],
+      ["2", '<circle cx="206" cy="118" r="32"/>'],
+      ["3", '<circle cx="206" cy="180" r="32"/>'],
+      ["4", '<circle cx="150" cy="212" r="32"/>'],
+      ["5", '<circle cx="94" cy="180" r="32"/>'],
+      ["6", '<circle cx="94" cy="118" r="32"/>'],
+      ["2", '<circle cx="150" cy="150" r="26"/>'],
+      ["3", '<rect x="145" y="212" width="12" height="70"/>'],
+      ["1", '<ellipse cx="118" cy="248" rx="28" ry="13"/>']
+    ]}
+  ];
+  function view(p) {
+    var h = BK.head("لوّن بالأرقام", "#/");
+    var pic = PICS[ST.page];
+    h += '<div class="picks" style="margin-bottom:10px">';
+    for (var i = 0; i < PICS.length; i++) {
+      h += '<button class="pick" data-act="cbnpic" data-p="' + i + '" style="' + (i === ST.page ? "outline:3px solid #7c3aed" : "") + '">' + BK.esc(PICS[i].title) + "</button>";
+    }
+    h += "</div>";
+    h += '<div class="palette">';
+    for (var k = 0; k < PAL.length; k++) {
+      h += '<button class="sw' + (ST.num === k + 1 ? " on" : "") + '" data-act="cbncol" data-n="' + (k + 1) + '" style="background:' + PAL[k] + ';display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:15px">' + BK.ar(k + 1) + "</button>";
+    }
+    h += "</div>";
+    h += '<div class="cvwrap"><svg class="colour" viewBox="0 0 300 300" id="cbnsvg">';
+    for (var j = 0; j < pic.regions.length; j++) {
+      var n = pic.regions[j][0];
+      var key = ST.page + "-" + j;
+      var fill = ST.filled[key] ? PAL[(+n) - 1] : "#ffffff";
+      h += '<g class="cbnr" data-act="cbnr" data-i="' + j + '" data-n="' + n + '">' + pic.regions[j][1].replace("/>", ' fill="' + fill + '" stroke="#243043" stroke-width="3" />') + "</g>";
+    }
+    h += "</svg></div>";
+    h += '<div class="fb" id="fb" style="text-align:center">اختار رقم من فوق، وبعدها دوس على الجزء اللي عليه نفس الرقم.</div>';
+    return h;
+  }
+  window.BK_EXTRA.cbn = view;
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    while (t && t !== document.body && !(t.getAttribute && t.getAttribute("data-act"))) t = t.parentNode;
+    if (!t || t === document.body || !t.getAttribute) return;
+    var act = t.getAttribute("data-act");
+    if (act === "cbnpic") { ST.page = +t.getAttribute("data-p"); ST.filled = {}; BK.render(); }
+    else if (act === "cbncol") { ST.num = +t.getAttribute("data-n"); BK.render(); }
+    else if (act === "cbnr") {
+      var n = t.getAttribute("data-n"), i = t.getAttribute("data-i"), fb = document.getElementById("fb");
+      if (+n === ST.num) {
+        ST.filled[ST.page + "-" + i] = 1;
+        BK.addStars(1, "cbn");
+        BK.render();
+        var f2 = document.getElementById("fb");
+        if (f2) { f2.className = "fb g"; f2.innerHTML = "صح ⭐"; }
+      } else {
+        if (fb) { fb.className = "fb b"; fb.innerHTML = "الجزء ده رقم " + BK.ar(n) + "، مش " + BK.ar(ST.num); }
+      }
+    }
+  });
 })();
