@@ -250,8 +250,8 @@
     var h = head("ألعاب ونجوم", "#/");
     h += '<div class="tiles">' +
       '<button class="tile c5" data-act="go" data-to="#/memory/1"><span class="ic">🃏</span><span class="tt">لعبة الذاكرة</span><span class="ss">٣ مستويات</span></button>' +
-      '<button class="tile c3" data-act="go" data-to="#/listen"><span class="ic">👂</span><span class="tt">استمع واختر</span><span class="ss">٨ أسئلة</span></button>' +
-      '<button class="tile c2" data-act="go" data-to="#/missing"><span class="ic">❓</span><span class="tt">ما الناقص</span><span class="ss">أرقام وحروف</span></button>' +
+      '<button class="tile c3" data-act="go" data-to="#/listen/1"><span class="ic">👂</span><span class="tt">استمع واختر</span><span class="ss">٣ مستويات</span></button>' +
+      '<button class="tile c2" data-act="go" data-to="#/missing/1"><span class="ic">❓</span><span class="tt">ما الناقص</span><span class="ss">٣ مستويات</span></button>' +
       '<button class="tile c1" data-act="go" data-to="#/math/1"><span class="ic">➕</span><span class="tt">جمع وطرح</span><span class="ss">٣ مستويات</span></button>' +
       '<button class="tile wide c4" data-act="go" data-to="#/tables"><span class="ic">✖️</span><span class="tt">جدول الضرب</span><span class="ss">اختار الجدول وابدأ</span></button>' +
       '<button class="tile c6" data-act="go" data-to="#/match/1"><span class="ic">🧩</span><span class="tt">المطابقة</span><span class="ss">٣ مستويات</span></button>' +
@@ -327,29 +327,44 @@
     }
     return out;
   }
-  function startListen() { LIS = { i: 0, score: 0, cur: null, opts: [], done: false }; nextListen(); }
+  function startListen(level) {
+    var lvl = +level || 1;
+    LIS = { i: 0, score: 0, cur: null, opts: [], done: false, level: lvl, total: lvl === 1 ? 8 : lvl === 2 ? 12 : 16 };
+    nextListen();
+  }
   function nextListen() {
     var all = allCards();
     var cur = pick(all);
     var opts = [cur];
-    while (opts.length < 4) {
-      var c = pick(all);
+    /* المستوى ٣: الاختيارات من نفس المجموعة، فبيبقى أصعب */
+    var sameDeck = [], i, j;
+    if (LIS.level >= 3) {
+      for (i = 0; i < D.decks.length; i++) {
+        for (j = 0; j < D.decks[i].items.length; j++) {
+          if (D.decks[i].items[j].slug === cur.slug) sameDeck = D.decks[i].items;
+        }
+      }
+    }
+    var guard = 0;
+    while (opts.length < 4 && guard++ < 300) {
+      var c = pick(sameDeck.length > 4 ? sameDeck : all);
       var dup = false;
       for (var k = 0; k < opts.length; k++) if (opts[k].slug === c.slug) dup = true;
       if (!dup) opts.push(c);
     }
     LIS.cur = cur; LIS.opts = shuffle(opts);
   }
-  function vListen() {
-    if (!LIS.cur) startListen();
-    var h = head("استمع واختر", "#/games");
+  function vListen(lvl) {
+    lvl = +lvl || 1;
+    if (!LIS.cur || LIS.level !== lvl) startListen(lvl);
+    var h = head("استمع واختر — مستوى " + ar(LIS.level), "#/games");
     h += '<div class="q"><div class="qt">اسمع الكلمة واختار صورتها</div>' +
       '<div class="row"><button class="btn" data-act="play" data-slug="d-' + LIS.cur.slug + '">🔊 اسمع تاني</button></div>' +
       '<div class="opts" style="margin-top:14px">';
     for (var i = 0; i < LIS.opts.length; i++) {
       h += '<button class="opt" data-act="lis" data-i="' + i + '">' + LIS.opts[i].e + "</button>";
     }
-    h += '</div><div class="fb" id="fb">سؤال ' + ar(LIS.i + 1) + " من " + ar(8) + " · نجومك " + ar(LIS.score) + "</div></div>";
+    h += '</div><div class="fb" id="fb">سؤال ' + ar(LIS.i + 1) + " من " + ar(LIS.total) + " · نجومك " + ar(LIS.score) + "</div></div>";
     setTimeout(function () { play("d-" + LIS.cur.slug); }, 250);
     return h;
   }
@@ -364,8 +379,8 @@
       fb.className = "fb g"; fb.innerHTML = "صح! ⭐";
       setTimeout(function () {
         LIS.done = false;
-        if (LIS.i >= 8) {
-          APP.innerHTML = head("استمع واختر", "#/games") + '<div class="q"><div class="qt">🎉 خلصت! خدت ' + ar(LIS.score) + ' نجوم</div><div class="row"><button class="btn" data-act="again" data-game="listen">العب تاني</button><button class="btn soft" data-act="go" data-to="#/games">ألعاب تانية</button></div></div>';
+        if (LIS.i >= LIS.total) {
+          APP.innerHTML = head("استمع واختر", "#/games") + '<div class="q"><div class="qt">🎉 خلصت! خدت ' + ar(LIS.score) + ' نجوم</div><div class="row"><button class="btn" data-act="again" data-game="listen">العب تاني</button><button class="btn soft" data-act="go" data-to="#/listen/' + (LIS.level < 3 ? (LIS.level + 1) : 1) + '">مستوى تاني ›</button><button class="btn soft" data-act="go" data-to="#/games">ألعاب تانية</button></div></div>';
         } else { nextListen(); render(); }
       }, 900);
     } else {
@@ -376,28 +391,48 @@
 
   /* --- ما الناقص --- */
   var MIS = { i: 0, score: 0, seq: [], miss: 0, opts: [], done: false };
-  function startMissing() { MIS = { i: 0, score: 0, seq: [], miss: 0, opts: [], done: false }; nextMissing(); }
+  function startMissing(level) {
+    var lvl = +level || 1;
+    MIS = { i: 0, score: 0, seq: [], miss: 0, opts: [], done: false, level: lvl, letters: lvl === 3 };
+    nextMissing();
+  }
   function nextMissing() {
-    var start = Math.floor(Math.random() * 12);
-    var seq = [], k;
-    for (k = 0; k < 5; k++) seq.push(start + k);
-    var mi = 1 + Math.floor(Math.random() * 3);
-    var val = seq[mi];
-    seq[mi] = null;
-    var opts = [val];
-    while (opts.length < 4) {
-      var c = val + (Math.floor(Math.random() * 7) - 3);
-      if (c !== val && opts.indexOf(c) < 0) opts.push(c);
+    var seq = [], k, val, opts, mi;
+    if (MIS.letters) {
+      var st = Math.floor(Math.random() * (D.letters.length - 4));
+      for (k = 0; k < 5; k++) seq.push(D.letters[st + k].l);
+      mi = 1 + Math.floor(Math.random() * 3);
+      val = seq[mi];
+      seq[mi] = null;
+      opts = [val];
+      while (opts.length < 4) {
+        var L = pick(D.letters);
+        if (opts.indexOf(L.l) < 0 && L.l !== val) opts.push(L.l);
+      }
+    } else {
+      var top = MIS.level === 1 ? 12 : 40;
+      var start = Math.floor(Math.random() * top);
+      for (k = 0; k < 5; k++) seq.push(start + k);
+      mi = 1 + Math.floor(Math.random() * 3);
+      val = seq[mi];
+      seq[mi] = null;
+      opts = [val];
+      while (opts.length < 4) {
+        var c = val + (Math.floor(Math.random() * 7) - 3);
+        if (c >= 0 && c !== val && opts.indexOf(c) < 0) opts.push(c);
+      }
     }
     MIS.seq = seq; MIS.miss = val; MIS.opts = shuffle(opts);
   }
-  function vMissing() {
-    if (!MIS.seq.length) startMissing();
-    var h = head("ما الناقص", "#/games"), i;
-    h += '<div class="q"><div class="qt">إيه الرقم الناقص؟</div><div style="font-size:30px;font-weight:800;letter-spacing:4px;margin:10px 0">';
-    for (i = 0; i < MIS.seq.length; i++) h += (MIS.seq[i] === null ? " ❓ " : " " + ar(MIS.seq[i]) + " ");
+  function vMissing(lvl) {
+    lvl = +lvl || 1;
+    if (!MIS.seq.length || MIS.level !== lvl) startMissing(lvl);
+    var h = head(MIS.letters ? "ما الناقص — حروف" : "ما الناقص — مستوى " + ar(MIS.level), "#/games"), i;
+    function show(v) { return MIS.letters ? v : ar(v); }
+    h += '<div class="q"><div class="qt">' + (MIS.letters ? "إيه الحرف الناقص؟" : "إيه الرقم الناقص؟") + '</div><div style="font-size:30px;font-weight:800;letter-spacing:4px;margin:10px 0">';
+    for (i = 0; i < MIS.seq.length; i++) h += (MIS.seq[i] === null ? " ❓ " : " " + show(MIS.seq[i]) + " ");
     h += '</div><div class="opts">';
-    for (i = 0; i < MIS.opts.length; i++) h += '<button class="opt" data-act="mis" data-i="' + i + '">' + ar(MIS.opts[i]) + "</button>";
+    for (i = 0; i < MIS.opts.length; i++) h += '<button class="opt" data-act="mis" data-i="' + i + '">' + show(MIS.opts[i]) + "</button>";
     h += '</div><div class="fb" id="fb">سؤال ' + ar(MIS.i + 1) + " من " + ar(8) + "</div></div>";
     return h;
   }
@@ -410,7 +445,7 @@
       setTimeout(function () {
         MIS.done = false;
         if (MIS.i >= 8) {
-          APP.innerHTML = head("ما الناقص", "#/games") + '<div class="q"><div class="qt">🎉 خلصت! خدت ' + ar(MIS.score) + ' نجوم</div><div class="row"><button class="btn" data-act="again" data-game="missing">العب تاني</button><button class="btn soft" data-act="go" data-to="#/games">ألعاب تانية</button></div></div>';
+          APP.innerHTML = head("ما الناقص", "#/games") + '<div class="q"><div class="qt">🎉 خلصت! خدت ' + ar(MIS.score) + ' نجوم</div><div class="row"><button class="btn" data-act="again" data-game="missing">العب تاني</button><button class="btn soft" data-act="go" data-to="#/missing/' + (MIS.level < 3 ? (MIS.level + 1) : 1) + '">مستوى تاني ›</button><button class="btn soft" data-act="go" data-to="#/games">ألعاب تانية</button></div></div>';
         } else { nextMissing(); render(); }
       }, 900);
     } else {
@@ -660,8 +695,8 @@
     else if (p[0] === "draw") out = vDraw();
     else if (p[0] === "games") out = vGames();
     else if (p[0] === "memory") out = vMemory(p[1]);
-    else if (p[0] === "listen") out = vListen();
-    else if (p[0] === "missing") out = vMissing();
+    else if (p[0] === "listen") out = vListen(p[1]);
+    else if (p[0] === "missing") out = vMissing(p[1]);
     else if (p[0] === "math") out = vMath(p[1]);
     else if (p[0] === "tables") out = vTables();
     else if (p[0] === "table") out = vTable();
