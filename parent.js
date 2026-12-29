@@ -304,6 +304,29 @@
     var f = document.getElementById("pfile");
     if (f) f.onchange = function () { if (f.files && f.files[0]) importFile(f.files[0]); };
   };
+  /* ---------- علامة ✓ على اللي الطفل فتحه ---------- */
+  function tick(sel, section) {
+    var items = BK.app.querySelectorAll(sel), i, to, key;
+    for (i = 0; i < items.length; i++) {
+      to = items[i].getAttribute("data-to") || "";
+      key = to.split("/")[2] || "";
+      if (!key) continue;
+      var m = SEEN[section] || {};
+      if (!m[key]) continue;
+      if (items[i].querySelector(".tick")) continue;
+      var sp = document.createElement("span");
+      sp.className = "tick";
+      sp.innerHTML = "✓";
+      items[i].appendChild(sp);
+      if (items[i].className.indexOf("done") < 0) items[i].className += " done";
+    }
+  }
+  AFTER.letters = function () { tick('.chip[data-to^="#/letter/"]', "letters"); };
+  AFTER.numbers = function () { tick('.chip[data-to^="#/number/"]', "numbers"); };
+  AFTER.stories = function () { tick('.tile[data-to^="#/story/"]', "stories"); };
+  AFTER.english = function () { tick('.chip[data-to^="#/en/"]', "english"); };
+  AFTER.ennum = function () { tick('.chip[data-to^="#/ennum/"]', "ennum"); };
+
   AFTER.stars = function () {
     BK.app.innerHTML += '<div class="row" style="margin-top:14px"><button class="btn alt" data-act="go" data-to="#/parent">👨‍👩‍👦 لوحة ولي الأمر</button></div>';
   };
