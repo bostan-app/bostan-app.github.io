@@ -350,4 +350,4 @@
   window.BK_PARENT = { snapshot: snapshot, makeCode: makeCode, parseCode: parseCode, linkFor: linkFor, label: label };
 })();
 
-if (location.hash && location.hash.indexOf("#/") === 0 && window.BK) window.BK.render();
+if (window.BK && (!location.hash || location.hash.indexOf("#/") === 0)) window.BK.render();
