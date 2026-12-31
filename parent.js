@@ -327,6 +327,15 @@
   AFTER.english = function () { tick('.chip[data-to^="#/en/"]', "english"); };
   AFTER.ennum = function () { tick('.chip[data-to^="#/ennum/"]', "ennum"); };
 
+  AFTER[""] = function () {
+    var box = BK.app.querySelector(".secs");
+    if (!box || box.getAttribute("data-install")) return;
+    box.setAttribute("data-install", "1");
+    box.insertAdjacentHTML("beforeend",
+      '<a class="sec c2" href="../install/" style="text-decoration:none;display:flex">' +
+      '<span class="ic">📲</span><span class="tx"><b>ثبّت على موبايلك</b><i>أيقونة على الشاشة الرئيسية</i></span><span class="ch">‹</span></a>');
+  };
+
   AFTER.stars = function () {
     BK.app.innerHTML += '<div class="row" style="margin-top:14px"><button class="btn alt" data-act="go" data-to="#/parent">👨‍👩‍👦 لوحة ولي الأمر</button></div>';
   };

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ثبّت بستان على موبايلك</title>
+<meta name="description" content="خطوات تركيب تطبيق بستان على الشاشة الرئيسية: أندرويد، آيفون وآيباد، هواوي، وكمبيوتر. من غير حساب ومن غير فلوس.">
+<meta name="theme-color" content="#7c3aed">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Segoe UI","Tahoma","Noto Naskh Arabic",Arial,sans-serif;
+    background:#fff7ec;color:#243043;direction:rtl;font-size:18px;line-height:1.7;
+    background-image:radial-gradient(circle at 12% 8%,#ffe9c9 0,rgba(255,233,201,0) 45%),radial-gradient(circle at 88% 4%,#d8f5ee 0,rgba(216,245,238,0) 40%);
+    background-attachment:fixed;
+  }
+  #wrap{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+  .hero{background:linear-gradient(135deg,#7c3aed,#a855f7 55%,#ec4899);color:#fff;border-radius:26px;padding:18px;box-shadow:0 12px 28px rgba(124,58,237,.28);position:relative;overflow:hidden}
+  .hero:after{content:"📲";position:absolute;left:-8px;bottom:-16px;font-size:80px;opacity:.18}
+  .hero b{display:block;font-size:24px;margin-bottom:4px}
+  .hero span{font-size:16px;opacity:.95}
+  .free{background:#fff;border-radius:20px;padding:12px 14px;margin-top:12px;font-weight:800;color:#047857;box-shadow:0 6px 18px rgba(31,41,55,.08);text-align:center}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .tab{background:#fff;border:2px solid transparent;border-radius:18px;padding:12px 8px;font-weight:800;font-size:17px;box-shadow:0 4px 14px rgba(31,41,55,.08);color:#243043;text-align:center;cursor:pointer}
+  .tab.on{border-color:#7c3aed;color:#6d28d9;background:#faf5ff}
+  .panel{display:none;background:#fff;border-radius:24px;padding:16px;margin-top:12px;box-shadow:0 8px 22px rgba(31,41,55,.08)}
+  .panel.on{display:block}
+  .panel h2{font-size:20px;margin:0 0 4px}
+  .panel .sub{font-size:14px;color:#7b8794;margin-bottom:10px}
+  .step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed #eee}
+  .step:last-of-type{border-bottom:0}
+  .num{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:#ede9fe;color:#6d28d9;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .step .txt b{display:block;font-size:17px}
+  .step .txt i{display:block;font-style:normal;font-size:14px;color:#7b8794}
+  .art{margin:6px 0 10px;display:flex;justify-content:center}
+  .copy{width:100%;background:#7c3aed;color:#fff;border:0;border-radius:18px;padding:15px;font:inherit;font-weight:800;font-size:19px;margin-top:14px;box-shadow:0 6px 16px rgba(124,58,237,.25)}
+  .copy:active{transform:scale(.99)}
+  .link{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:14px;padding:10px;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;margin-top:10px}
+  .ok{color:#047857;font-weight:800;text-align:center;margin-top:8px;min-height:24px}
+  .back{display:inline-block;margin-top:16px;color:#6d28d9;font-weight:800;text-decoration:none}
+  .note{font-size:14px;color:#7b8794;text-align:center;margin-top:16px;line-height:1.7}
+  .badge{display:inline-block;background:#ede9fe;color:#6d28d9;border-radius:10px;padding:2px 8px;font-size:13px;font-weight:800}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div class="hero">
+    <b>ثبّت بستان على موبايلك</b>
+    <span>أيقونة على الشاشة الرئيسية، بتفتح زي أي تطبيق، وبتشتغل من غير نت بعد أول مرة.</span>
+  </div>
+
+  <div class="free">من غير حساب ومن غير فلوس. مش بنطلب إيميل ولا كارت.</div>
+
+  <div class="tabs">
+    <button class="tab on" data-t="android">أندرويد</button>
+    <button class="tab" data-t="ios">آيفون وآيباد</button>
+    <button class="tab" data-t="huawei">هواوي</button>
+    <button class="tab" data-t="desk">كمبيوتر</button>
+  </div>
+
+  <div class="panel on" id="p-android">
+    <h2>على أندرويد (كروم)</h2>
+    <div class="sub">أغلب التليفونات: سامسونج، شاومي، أوبو، نوكيا، بكسل.</div>
+    <div class="art">
+      <svg width="220" height="130" viewBox="0 0 220 130" aria-hidden="true">
+        <rect x="8" y="6" width="204" height="118" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+        <rect x="8" y="6" width="204" height="26" rx="14" fill="#eef2ff"/>
+        <circle cx="196" cy="19" r="3.5" fill="#334155"/><circle cx="184" cy="19" r="3.5" fill="#334155"/><circle cx="172" cy="19" r="3.5" fill="#334155"/>
+        <rect x="40" y="52" width="140" height="18" rx="6" fill="#e2e8f0"/>
+        <rect x="40" y="80" width="100" height="12" rx="6" fill="#e2e8f0"/>
+        <circle cx="196" cy="19" r="12" fill="#7c3aed" opacity=".18"/>
+        <path d="M192 15 l8 8 M200 15 l-8 8" stroke="#7c3aed" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="step"><div class="num">١</div><div class="txt"><b>افتح بستان في كروم</b><i>لو مش عندك كروم، نزّله من بلاي ستور الأول.</i></div></div>
+    <div class="step"><div class="num">٢</div><div class="txt"><b>دوس على النقط التلاتة فوق على اليمين</b><i>قائمة كروم بتفتح من تحت.</i></div></div>
+    <div class="step"><div class="num">٣</div><div class="txt"><b>اختار «إضافة إلى الشاشة الرئيسية»</b><i>في بعض النسخ مكتوب «تثبيت التطبيق».</i></div></div>
+    <div class="step"><div class="num">٤</div><div class="txt"><b>دوس «إضافة»</b><i>الأيقونة هتظهر مع تطبيقاتك باسم «بستان».</i></div></div>
+  </div>
+
+  <div class="panel" id="p-ios">
+    <h2>على آيفون وآيباد</h2>
+    <div class="sub">لازم سفاري. كروم على الآيفون مش بيعمل الخطوة دي.</div>
+    <div class="art">
+      <svg width="220" height="130" viewBox="0 0 220 130" aria-hidden="true">
+        <rect x="66" y="6" width="88" height="118" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+        <rect x="78" y="26" width="64" height="10" rx="5" fill="#e2e8f0"/>
+        <rect x="78" y="44" width="46" height="8" rx="4" fill="#e2e8f0"/>
+        <rect x="78" y="86" width="64" height="22" rx="8" fill="#ede9fe"/>
+        <path d="M110 92 v10 M106 96 l4 -4 4 4" stroke="#7c3aed" stroke-width="2" fill="none"/>
+        <circle cx="110" cy="118" r="3" fill="#94a3b8"/>
+      </svg>
+    </div>
+    <div class="step"><div class="num">١</div><div class="txt"><b>افتح بستان في سفاري</b><i>لو بيفتح في تطبيق تاني، اختار «فتح في سفاري».</i></div></div>
+    <div class="step"><div class="num">٢</div><div class="txt"><b>دوس على زرار المشاركة</b><i>مربع فيه سهم طالع، تحت في النص.</i></div></div>
+    <div class="step"><div class="num">٣</div><div class="txt"><b>انزل لتحت واختار «إضافة إلى الشاشة الرئيسية»</b><i>مكتوبة بالظبط كده.</i></div></div>
+    <div class="step"><div class="num">٤</div><div class="txt"><b>دوس «إضافة» فوق على اليمين</b><i>الأيقونة هتظهر على شاشتك.</i></div></div>
+  </div>
+
+  <div class="panel" id="p-huawei">
+    <h2>على هواوي</h2>
+    <div class="sub">من غير خدمات جوجل، بمتصفح هواوي اللي جوه التليفون.</div>
+    <div class="art">
+      <svg width="220" height="130" viewBox="0 0 220 130" aria-hidden="true">
+        <rect x="8" y="6" width="204" height="118" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+        <rect x="20" y="18" width="60" height="16" rx="8" fill="#e2e8f0"/>
+        <rect x="20" y="48" width="180" height="14" rx="7" fill="#eef2ff"/>
+        <rect x="20" y="70" width="180" height="14" rx="7" fill="#eef2ff"/>
+        <rect x="20" y="92" width="120" height="14" rx="7" fill="#ede9fe"/>
+        <circle cx="188" cy="26" r="10" fill="#7c3aed" opacity=".18"/>
+      </svg>
+    </div>
+    <div class="step"><div class="num">١</div><div class="txt"><b>افتح الرابط في متصفح هواوي</b><i>متصفح «Browser» اللي جاي مع التليفون.</i></div></div>
+    <div class="step"><div class="num">٢</div><div class="txt"><b>دوس على النقط التلاتة تحت</b><i>قائمة المتصفح.</i></div></div>
+    <div class="step"><div class="num">٣</div><div class="txt"><b>اختار «إضافة إلى الشاشة الرئيسية»</b><i>وبعدين «إضافة».</i></div></div>
+    <div class="step"><div class="num">٤</div><div class="txt"><b>لو مش لاقي الاختيار</b><i>افتح بستان في كروم لو نزّلته، واعمل نفس خطوات الأندرويد.</i></div></div>
+  </div>
+
+  <div class="panel" id="p-desk">
+    <h2>على الكمبيوتر</h2>
+    <div class="sub">كروم أو إيدج على ويندوز وماك.</div>
+    <div class="art">
+      <svg width="220" height="130" viewBox="0 0 220 130" aria-hidden="true">
+        <rect x="6" y="10" width="208" height="92" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+        <rect x="6" y="10" width="208" height="20" rx="10" fill="#eef2ff"/>
+        <rect x="140" y="15" width="60" height="10" rx="5" fill="#e2e8f0"/>
+        <circle cx="164" cy="20" r="6" fill="#7c3aed" opacity=".25"/>
+        <rect x="30" y="48" width="160" height="10" rx="5" fill="#e2e8f0"/>
+        <rect x="30" y="66" width="120" height="10" rx="5" fill="#e2e8f0"/>
+        <rect x="70" y="102" width="80" height="10" rx="5" fill="#cbd5e1"/>
+      </svg>
+    </div>
+    <div class="step"><div class="num">١</div><div class="txt"><b>افتح بستان في كروم أو إيدج</b><i>أي متصفح حديث بيشتغل.</i></div></div>
+    <div class="step"><div class="num">٢</div><div class="txt"><b>دوس على أيقونة التثبيت في شريط العنوان</b><i>مربع صغير فيه سهم، جنب النجمة.</i></div></div>
+    <div class="step"><div class="num">٣</div><div class="txt"><b>دوس «تثبيت»</b><i>التطبيق هيفتح في نافذة لوحده.</i></div></div>
+  </div>
+
+  <button class="copy" id="copyBtn">📋 انسخ لينك بستان</button>
+  <div class="link" id="linkBox">https://bostan-app.github.io/</div>
+  <div class="ok" id="ok"></div>
+
+  <div class="note">
+    بعد أول فتحة، بستان بيشتغل من غير نت. كل اللي محتاجه إنك تفتحه مرة واحدة والنت شغال.
+  </div>
+  <a class="back" href="../">‹ رجوع لبستان</a>
+</div>
+
+<script>
+(function () {
+  var LINK = "https://bostan-app.github.io/";
+  var tabs = document.querySelectorAll(".tab"), panels = document.querySelectorAll(".panel"), i;
+  function show(id) {
+    for (var k = 0; k < tabs.length; k++) tabs[k].className = "tab" + (tabs[k].getAttribute("data-t") === id ? " on" : "");
+    for (var j = 0; j < panels.length; j++) panels[j].className = "panel" + (panels[j].id === "p-" + id ? " on" : "");
+  }
+  for (i = 0; i < tabs.length; i++) {
+    tabs[i].addEventListener("click", function () { show(this.getAttribute("data-t")); });
+  }
+  /* لو الجهاز معروف، نفتح على التاب بتاعه */
+  var ua = navigator.userAgent || "";
+  if (/iPhone|iPad|iPod/.test(ua)) show("ios");
+  else if (/Huawei|HUAWEI/i.test(ua)) show("huawei");
+  else if (/Android/i.test(ua)) show("android");
+
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    var ok = document.getElementById("ok");
+    function done() { ok.innerHTML = "✓ اتنسخ. ابعته لنفسك وافتحه على التليفون."; setTimeout(function () { ok.innerHTML = ""; }, 2500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(LINK).then(done)["catch"](function () { legacy(done); });
+    } else legacy(done);
+    function legacy(cb) {
+      var t = document.createElement("textarea");
+      t.value = LINK; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); cb(); } catch (e) {}
+      document.body.removeChild(t);
+    }
+  });
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("../sw.js")["catch"](function () {});
+  }
+})();
+</script>
+</body>
+</html>
